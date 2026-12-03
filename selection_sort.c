@@ -13,18 +13,16 @@ int main() {
 
     for (i=0; i < n-1; i++) {
         int min = i;        
-    
-
+        
     int j;
     for (j = i + 1; j < n; j++) {
         if (dataset [j] < dataset [min]) {
             min = j;
         }
     }
-    //menyimpan angka sementara selama perulangan
-    int temp = i;
-    i = min;
-     min = temp;
+    int temp = dataset[i];
+    dataset[i] = dataset[min];
+    dataset [min] = temp;
     }
 
     printf("Data setelah diurutkan:\n");
