@@ -31,6 +31,13 @@ int main() {
     for (i = 0; i < 10; i++) {
         printf ("%d ", dataset[i]);
     }
+
+    size_t memori = sizeof(dataset)
+                  + sizeof(i)
+                  + sizeof(int)
+                  + sizeof(int)
+                  + sizeof(temp);
     printf("\nWaktu eksekusi: %.6f detik\n", seconds);
+    printf("Penggunaan memori: %zu byte\n", memori);
     return 0;
 }   
