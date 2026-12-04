@@ -4,7 +4,7 @@ int main() {
     int data_set[10] = {47, 11, 25, 71, 100, 52, 5, 64, 95, 89};
     int temp;
     clock_t start, end;
-    printf("data sebelum diurutkan:\n");
+    printf("Dta sebelum diurutkan:\n");
     for (int i = 0; i < 10; i++) {
         printf("%d ", data_set[i]);
     }
@@ -21,10 +21,15 @@ int main() {
     }
     end = clock();
     double seconds = (double)(end - start) / CLOCKS_PER_SEC;
-    printf("data setelah diurutkan:\n.");
+    printf("Data setelah diurutkan:\n");
     for (int i = 0; i < 10; i++) {
         printf("%d ", data_set[i]);
     }
+    size_t memori = sizeof(data_set)
+                  + sizeof (int)
+                  + sizeof (int)
+                  + sizeof (temp);
     printf("\nWaktu eksekusi: %.6f detik\n", seconds);
+    printf("Memori: %zu byte\n", memori);
     return 0;
 }
