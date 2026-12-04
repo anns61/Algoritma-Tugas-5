@@ -4,7 +4,7 @@ int main() {
     int data_set[10] = {47, 11, 25, 71, 100, 52, 5, 64, 95, 89};
     int temp;
     clock_t start, end;
-    printf("Dta sebelum diurutkan:\n");
+    printf("Data sebelum diurutkan:\n");
     for (int i = 0; i < 10; i++) {
         printf("%d ", data_set[i]);
     }
