@@ -1,33 +1,36 @@
 #include <stdio.h>
+#include <time.h>
+
 int main() {
     int dataset []= {47, 11, 25, 71, 100, 52, 5, 64, 95, 89};
-    int n=10;
-
+    int temp;
+    clock_t start, end;
     // Selection sort
     printf("Data sebelum diurutkan: \n");
     int i;
-    for(i=0; i < n; i++) {
+    for(i = 0; i < 10; i++) {
         printf("%d ", dataset[i]);
     }  
     printf("\n");
-
-    for (i=0; i < n-1; i++) {
+    start = clock();
+    for (i = 0; i < 10-1; i++) {
         int min = i;        
-        
     int j;
-    for (j = i + 1; j < n; j++) {
+    for (j = i + 1; j < 10; j++) {
         if (dataset [j] < dataset [min]) {
             min = j;
         }
     }
-    int temp = dataset[i];
+    temp = dataset[i];
     dataset[i] = dataset[min];
     dataset [min] = temp;
     }
-
+    end = clock ();
+    double seconds = (double) (end -start) / CLOCKS_PER_SEC;
     printf("Data setelah diurutkan:\n");
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < 10; i++) {
         printf ("%d ", dataset[i]);
     }
+    printf("\nWaktu eksekusi: %.6f detik\n", seconds);
     return 0;
 }   
