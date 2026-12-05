@@ -1,9 +1,11 @@
 #include <stdio.h>
 #include <time.h>
+#include <sys/resource.h>
 int main() {
     int data_set[10] = {47, 11, 25, 71, 100, 52, 5, 64, 95, 89};
     int temp;
     clock_t start, end;
+    struct rusage usage;
     printf("Data sebelum diurutkan:\n");
     for (int i = 0; i < 10; i++) {
         printf("%d ", data_set[i]);
@@ -25,11 +27,8 @@ int main() {
     for (int i = 0; i < 10; i++) {
         printf("%d ", data_set[i]);
     }
-    size_t memori = sizeof(data_set)
-                  + sizeof (int)
-                  + sizeof (int)
-                  + sizeof (temp);
     printf("\nWaktu eksekusi: %.6f detik\n", seconds);
-    printf("Memori: %zu byte\n", memori);
+    getrusage(RUSAGE_SELF, &usage);
+    printf("Memori: %ld KB\n", usage.ru_maxrss);
     return 0;
 }
