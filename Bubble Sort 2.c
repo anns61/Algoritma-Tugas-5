@@ -23,12 +23,12 @@ int main() {
     }
     end = clock();
     double seconds = (double)(end - start) / CLOCKS_PER_SEC;
+    getrusage(RUSAGE_SELF, &usage);
     printf("Data setelah diurutkan:\n");
     for (int i = 0; i < 10; i++) {
         printf("%d ", data_set[i]);
     }
     printf("\nWaktu eksekusi: %.6f detik\n", seconds);
-    getrusage(RUSAGE_SELF, &usage);
     printf("Memori: %ld KB\n", usage.ru_maxrss);
     return 0;
 }
