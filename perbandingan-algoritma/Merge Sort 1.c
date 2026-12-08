@@ -1,55 +1,80 @@
 #include <stdio.h>
 #include <time.h>
+#include <sys/resource.h>
 
-void merge(int arr[], int temp[], int kiri, int tengah, int kanan) {
-    int i = kiri, j = tengah + 1, k = kiri;
-    while (i <= tengah && j <= kanan) {
-        if (arr[i] <= arr[j]) temp[k++] = arr[i++];
-        else temp[k++] = arr[j++];
+#define N 10
+
+void merge(int data[], int awal, int tengah, int akhir) {
+    int jumlahKiri  = tengah - awal + 1;
+    int jumlahKanan = akhir - tengah;
+
+    int kiri[N], kanan[N];
+
+    for (int i = 0; i < jumlahKiri; i++) {
+        kiri[i] = data[awal + i];
     }
-    while (i <= tengah) temp[k++] = arr[i++];
-    while (j <= kanan) temp[k++] = arr[j++];
-    for (i = kiri; i <= kanan; i++) arr[i] = temp[i];
-}
+    for (int i = 0; i < jumlahKanan; i++) {
+        kanan[i] = data[tengah + 1 + i];
+    }
+  
+    int a = 0;
+    int b = 0;
+    int posisi = awal;
 
-void mergeSortRec(int arr[], int temp[], int kiri, int kanan) {
-    if (kiri < kanan) {
-        int tengah = kiri + (kanan - kiri) / 2;
-        mergeSortRec(arr, temp, kiri, tengah);
-        mergeSortRec(arr, temp, tengah + 1, kanan);
-        merge(arr, temp, kiri, tengah, kanan);
+    while (a < jumlahKiri && b < jumlahKanan) {
+        if (kiri[a] <= kanan[b]) {
+            data[posisi] = kiri[a];
+            a++;
+        } else {
+            data[posisi] = kanan[b];
+            b++;
+        }
+        posisi++;
+    }
+    while (a < jumlahKiri) {
+        data[posisi] = kiri[a];
+        a++;
+        posisi++;
+    }
+    while (b < jumlahKanan) {
+        data[posisi] = kanan[b];
+        b++;
+        posisi++;
+    }
+}
+void mergeSort(int data[], int awal, int akhir) {
+    if (awal < akhir) {
+        int tengah = (awal + akhir) / 2;
+        mergeSort(data, awal, tengah);
+        mergeSort(data, tengah + 1, akhir);
+        merge(data, awal, tengah, akhir);
     }
 }
 
-size_t mergeSort(int arr[], int n) {
-    int temp[n];
-    mergeSortRec(arr, temp, 0, n - 1);
-    return sizeof(temp);
-}
+int main() {
+    int dataset[N] = {47, 11, 25, 71, 100, 52, 5, 64, 95, 89};
+    clock_t start, end;
+    struct rusage usage;
 
-int main(void) {
-    int data[] = {47, 11, 25, 71, 100, 52, 5, 64, 95, 89};
-    int n = 10;
-    struct timespec start, end;
-
-    printf("=== Merge Sort ===\n");
-    printf("Data sebelum diurutkan: ");
-    for (int i = 0; i < n; i++) printf("%d ", data[i]);
+    printf("Data sebelum diurutkan:\n");
+    for (int i = 0; i < N; i++) {
+        printf("%d ", dataset[i]);
+    }
     printf("\n");
 
-    clock_gettime(CLOCK_MONOTONIC, &start);
-    size_t memTemp = mergeSort(data, n);
-    clock_gettime(CLOCK_MONOTONIC, &end);
+    start = clock();
+    mergeSort(dataset, 0, N - 1);
+    end = clock();
 
-    double waktu = (end.tv_sec - start.tv_sec) * 1000.0 +
-                   (end.tv_nsec - start.tv_nsec) / 1000000.0;
+    double seconds = (double)(end - start) / CLOCKS_PER_SEC;
+    getrusage(RUSAGE_SELF, &usage);
 
-    size_t totalMemori = sizeof(data) + memTemp;
-
-    printf("Hasil Merge Sort      : ");
-    for (int i = 0; i < n; i++) printf("%d ", data[i]);
-    printf("\nWaktu eksekusi        : %.6f ms\n", waktu);
-    printf("Penggunaan memori     : %zu Bytes\n", totalMemori);
+    printf("Data setelah diurutkan:\n");
+    for (int i = 0; i < N; i++) {
+        printf("%d ", dataset[i]);
+    }
+    printf("\nWaktu eksekusi: %.6f detik\n", seconds);
+    printf("Memori: %ld KB\n", usage.ru_maxrss);
 
     return 0;
 }
